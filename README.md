@@ -2,6 +2,8 @@
 
 Open [Wiescheid-Platzrunde.blend](Wiescheid-Platzrunde.blend) in Blender 5.3 for the animated village. The [Three.js viewer](web/README.md) follows saves to this file. The [panorama flight](Panoramaflug/README.md) and [film project](Film/README.md) have separate Blender files.
 
+See [Publishing over SFTP](web/README.md#publishing-over-sftp) to configure automatic deployment from GitHub Actions.
+
 The model covers 1,800 × 2,420 m of Langenfeld-Wiescheid, from the sports ground and hotel to Haus Graven and the glider airfield. One Blender unit equals one metre. North is +Y. The origin is E 359500, N 5666200, 80 m NHN in ETRS89 / UTM zone 32N (EPSG:25832) and DHHN2016. The board spans E 358420–360220 and N 5665380–5667800.
 
 ## Sources and interpretation

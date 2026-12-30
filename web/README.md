@@ -46,6 +46,25 @@ Ultra and Balanced use HDR with a gentle highlight roll-off, bloom and depth-bas
 
 Sample PNGs show [Platzrunde](Platzrunde-4K.png), [Haus Graven](Haus-Graven-4K.png) and the [Weihnachtshaus](Weihnachtshaus-4K.png).
 
+## Publishing over SFTP
+
+The [Publish Wiescheid workflow](../.github/workflows/publish-web.yml) runs on the repository’s default branch when a push changes `web/`, `Wiescheid-Platzrunde.blend`, `.gitattributes` or the deployment files. For a manual release, choose **Actions → Publish Wiescheid → Run workflow** on the default branch.
+
+Under **Settings → Secrets and variables → Actions**, create these four **repository secrets** before the first deployment.
+
+| Secret | Value |
+| --- | --- |
+| `SFTP_HOST` | Server hostname without a URL scheme or path. The workflow uses port 22. |
+| `SFTP_USERNAME` | SFTP login with write access to the site directory |
+| `SFTP_PASSWORD` | Password for that login |
+| `SFTP_PATH` | Target directory as seen by SFTP, such as `public_html/wiescheid` relative to the login directory or `/www/wiescheid` from the SFTP root |
+
+Under **Variables**, add the **repository variable** `SFTP_HOST_KEY`. Use the server’s verified public SSH host key from your hosting provider in OpenSSH format, such as `ssh-ed25519 AAAA…`. Include the algorithm and full base64 key, without the hostname. A fingerprint alone will not work. The uploader checks this key before sending the password.
+
+The build checks out the Blender master via Git LFS, runs the tests, exports the scene with Blender 5.3.1 and builds the static site. A separate job uploads the **contents** of `web/dist/` directly to the target directory. It creates missing folders, reuses complete hashed scene files and writes the manifest and `index.html` last. Use a dedicated directory because matching files are overwritten. Old assets and unrelated files stay on the server.
+
+The site works at the domain root or a subdirectory such as `/wiescheid/`. Allow the web server to serve `.glb`, `.bin`, `.jpg` and `.json` files. For updates, configure `index.html` and `scene/manifest.json` to revalidate on each visit.
+
 ## Implementation
 
 - [tools/dev.mjs](tools/dev.mjs) monitors the file identity, size and modification time to catch Blender's atomic saves. A quiet period coalesces repeated events. One background worker runs at a time. Vite pushes a local status event with polling as a backup.
@@ -62,7 +81,7 @@ This is a local prototype. The exporter expects the model's existing object name
 
 The local preview transfers about 73 MB of core assets plus nearby tiles. The full scene totals about 256 MB before transport compression. A production release still needs a smaller initial load, mobile device profiling and cache management. No upload is part of development or build.
 
-Tested on macOS with Blender 5.3, Node 26 and Chrome. Use `npm ci` after a fresh checkout. Set BLENDER to the executable if installed elsewhere. The terrain step uses macOS sips. The fine tiles also require Pillow in the project’s existing ../.venv/bin/python environment. With no virtual environment the exporter skips the fine tiles.
+Tested on macOS with Blender 5.3, Node 26 and Chrome. Use `npm ci` after a fresh checkout. Set `BLENDER` to the Blender executable if installed elsewhere. The full terrain export uses Pillow in `../.venv/bin/python`. On Linux this environment is required. On macOS without the virtual environment, the exporter uses `sips` for the terrain overview and skips fine tiles.
 
 | Command from web/ | Purpose |
 | --- | --- |

@@ -332,7 +332,7 @@ async function refresh(status:Status){
     if(!status.revision){syncMessage('Exporting…','busy');return}
     if(world.manifest?.revision!==status.revision){
       syncMessage('Updating…','busy')
-      const r=await fetch('/scene/manifest.json',{cache:'no-store'})
+      const r=await fetch('scene/manifest.json',{cache:'no-store'})
       if(!r.ok)throw Error('Preview unavailable')
       const m:Manifest=await r.json()
       const free=orbit

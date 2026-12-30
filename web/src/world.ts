@@ -165,7 +165,7 @@ function sparkles(a:Float32Array,isXmas:boolean){
   return o
 }
 async function get(url:string){
-  const r=await fetch('/scene/'+url)
+  const r=await fetch('scene/'+url)
   if(!r.ok)throw Error('Could not load '+url)
   return r
 }
@@ -197,7 +197,7 @@ async function load(m:Manifest,key:string):Promise<Asset>{
   const fine=key.startsWith('land/')
   if(fine||key==='heights'){
     const [image,elevation]=await Promise.all([
-      new T.TextureLoader().loadAsync('/scene/'+(fine?url:m.assets.texture)),
+      new T.TextureLoader().loadAsync('scene/'+(fine?url:m.assets.texture)),
       get(fine?m.assets[key.replace('land/','relief/')]:url).then(r=>r.arrayBuffer())
     ])
     image.colorSpace=T.SRGBColorSpace;image.anisotropy=16

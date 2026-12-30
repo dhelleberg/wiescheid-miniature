@@ -18,7 +18,7 @@ export function run(cmd,args){
   })
 }
 export async function signature(){
-  return JSON.stringify([source,...await Promise.all([source,exporter,fileURLToPath(import.meta.url)].map(async p=>{
+  return JSON.stringify([source,...await Promise.all([source,exporter,path.join(root,'tools/terrain.py'),fileURLToPath(import.meta.url)].map(async p=>{
     const f=await stat(p,{bigint:true})
     return [String(f.ino),String(f.size),String(f.mtimeNs)]
   }))])
@@ -36,7 +36,10 @@ export function validate(m){
 export async function publish(folder,stamp){
   const m=JSON.parse(await readFile(path.join(folder,'draft.json'),'utf8'))
   const raw=path.join(folder,'aerial.jpg'),jpg=path.join(folder,'terrain.jpg')
-  await run('/usr/bin/sips',['-Z','4096','-s','format','jpeg','-s','formatOptions','90',raw,'--out',jpg])
+  if(!m.assets['land/0/0']){
+    if(process.platform!=='darwin')throw Error('Terrain export requires Pillow in the repository .venv')
+    await run('/usr/bin/sips',['-Z','4096','-s','format','jpeg','-s','formatOptions','90',raw,'--out',jpg])
+  }
   m.assets.texture=hash(await readFile(jpg))+'.jpg'
   await rename(jpg,path.join(folder,m.assets.texture))
   validate(m)
