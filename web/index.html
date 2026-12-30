@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183c35"><title>Wiescheid · A miniature landscape</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/src/style.css"></head>
+<body>
+<main id="viewer">
+  <canvas id="village" aria-label="Interactive three-dimensional model of Wiescheid. Drag to orbit, scroll to zoom, right-drag to pan." tabindex="0"></canvas>
+  <div id="loading"><img src="/mark.svg" width="72" alt=""><h1>Wiescheid</h1><p id="loadText">Preparing the landscape…</p><div class="line"></div></div>
+  <header>
+    <button class="brand paper" id="about" aria-label="About the Wiescheid model"><img src="/mark.svg" alt=""><span><strong>Wiescheid</strong><small>LANGENFELD · NRW</small></span></button>
+    <div class="end"><div class="paper status" role="status"><i></i><span id="sync">Connecting</span></div>
+    <button id="full" class="paper icon" data-icon="full" aria-label="Fullscreen" title="Fullscreen"></button></div>
+  </header>
+  <aside class="paper navigate" aria-label="Camera controls">
+    <button id="reset" data-icon="home" aria-label="Reset camera" title="Reset camera"></button>
+    <button id="closer" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
+    <button id="farther" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
+  </aside>
+  <footer>
+    <div class="dock paper">
+      <button id="view" aria-label="Choose camera" aria-expanded="false" aria-controls="cameras"><span id="symbol" data-icon="plane"></span><span class="viewText"><small id="shot">CAMERA 07</small><b id="name">Platzrunde</b></span><span data-icon="up"></span></button>
+      <span class="sep"></span>
+      <div class="transport">
+        <button id="play" data-icon="play" aria-label="Play" title="Play or pause (space)"></button>
+        <span id="elapsed">00:02</span>
+        <input id="time" type="range" min="0" max="47.999" step=".001" value="2.375" aria-label="Timeline">
+        <span class="duration">00:48</span>
+        <button id="speed" title="Playback speed" aria-label="Playback speed">1×</button>
+      </div>
+      <span class="sep"></span>
+      <div class="modes">
+        <button id="light" aria-label="Lighting" title="Lighting" aria-expanded="false" aria-controls="lighting"><span data-icon="sun" id="lightIcon"></span><span id="mode">Day</span></button>
+        <button id="tune" aria-label="Settings" title="Settings" data-icon="tune" aria-expanded="false" aria-controls="settings"></button>
+      </div>
+    </div>
+    <section class="panel paper" id="cameras" hidden><div class="section-title">Choose a view <button data-close data-icon="close" aria-label="Close"></button></div><button id="tour" data-id="tour"><span data-icon="play"></span><span>Panorama flight<small>Train · Weihnachtshaus · Haus Graven · Glider</small></span><b>0:48</b></button><div id="choices"></div></section>
+    <section class="panel paper" id="lighting" hidden>
+      <div class="section-title">Time of day <button data-close data-icon="close" aria-label="Close"></button></div>
+      <div id="times"></div>
+      <label for="bulbs">Christmas lights <output id="bulbValue">100%</output></label>
+      <input id="bulbs" type="range" min="0" max="2" step=".05" value="1">
+      <p>Lights switch on at dusk and stay steady until dawn.</p>
+    </section>
+    <section class="panel paper" id="settings" hidden>
+      <div class="section-title">Playback &amp; display <button data-close data-icon="close" aria-label="Close"></button></div>
+      <label for="flight">Glider speed <output id="flightValue">1×</output></label><input id="flight" type="range" min="0" max="2" step=".05" value="1">
+      <label for="shadows">Cast shadows<input type="checkbox" id="shadows" checked></label>
+      <label for="profile">Render quality<select id="profile"><option value="ultra">Ultra</option><option value="balanced">Balanced</option><option value="fast">Fast</option></select></label>
+      <label for="focus">Miniature blur <output id="blurValue">75%</output></label>
+      <input id="focus" type="range" min="0" max="1.5" step=".05" value=".75">
+      <p id="refine">Pause to refine the focus and fine detail.</p>
+      <button id="still"><span data-icon="camera"></span>Save 4K still</button>
+      <p>Drag to orbit · Scroll to zoom · Right-drag to pan<br>Space to play · R to reset the view</p>
+    </section>
+  </footer>
+  <div class="credits">
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+    <button id="sources" aria-haspopup="dialog">Sources</button>
+  </div>
+  <dialog class="paper" id="info" aria-labelledby="info-title">
+    <div class="section-title"><span id="info-title">Wiescheid · Sources</span><button data-close data-icon="close" aria-label="Close" autofocus></button></div>
+    <div class="source-list">
+      <p>This miniature covers 1.8 × 2.42 km of Langenfeld-Wiescheid. The train, cars and gliders follow a 48-second loop. The Christmas lights come on every evening, even in late summer.</p>
+      <h2>Landscape &amp; buildings</h2>
+      <p><a target="_blank" rel="noopener noreferrer" href="https://www.opengeodata.nrw.de/produkte/geobasis/">Geobasis NRW</a> · Bezirksregierung Köln · <a target="_blank" rel="noopener noreferrer" href="https://www.govdata.de/dl-de/zero-2-0">DL-DE Zero 2.0</a></p>
+      <ul>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.opengeodata.nrw.de/produkte/geobasis/hm/dgm1_tiff/dgm1_tiff/">DGM1</a> (2020) gives the ground elevation every metre.</li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.opengeodata.nrw.de/produkte/geobasis/hm/ndom50_tiff/ndom50_tiff/">nDOM50</a> (2025) helps estimate tree heights and positions.</li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/">LoD2 building models</a> supply walls and roof shapes.</li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.wms.nrw.de/geobasis/wms_nw_dop?service=WMS&amp;request=GetCapabilities">DOP RGB orthophotos</a> form the recoloured ground texture.</li>
+      </ul>
+      <p>Contains modified Copernicus Sentinel data (2025). The <a target="_blank" rel="noopener noreferrer" href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32ULB_20250811_1_L2A">Sentinel-2A image of 11 August</a> from Element 84 Earth Search informed the field and pasture colours. <a target="_blank" rel="noopener noreferrer" href="https://dataspace.copernicus.eu/terms-and-conditions">Copernicus terms</a></p>
+      <h2>Roads, rail &amp; airfield</h2>
+      <p>© <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a target="_blank" rel="noopener noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+      <p>Map extracts from Overpass and the OpenStreetMap API trace <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/way/32441574">Turmstraße</a>, other roads, railway tracks, fields, fences, hedges, the moat and <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/way/100657072">runway 07/25</a>.</p>
+      <h2>Landmarks &amp; photographs</h2>
+      <p><strong>Haus Graven</strong> · <a target="_blank" rel="noopener noreferrer" href="https://www.langenfeld.de/Seiten/Bildungszentrum-Klimaschutz-Umwelt-Anfahrt.html">Stadt Langenfeld</a> for the site, <a target="_blank" rel="noopener noreferrer" href="https://www.kuladig.de/Objektansicht/KLD-245810">LVR KuLaDig</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.ms-visucom.de/cgi-bin/ebidat.pl?id=4245">EBIDAT</a> for the architecture, and <a target="_blank" rel="noopener noreferrer" href="https://www.neanderland.de/gastro/burgcafe-wasserburg-haus-graven">neanderland</a> for the courtyard café.</p>
+      <p><strong>Gravenberg</strong> · <a target="_blank" rel="noopener noreferrer" href="https://www.gravenberg.de/">Lohmann’s Romantik Hotel</a> for the hotel and terrace, and <a target="_blank" rel="noopener noreferrer" href="https://www.gsv-langenfeld.de/anfahrt-zum-vereinsgelaende-am-gravenberg/">GSV Langenfeld-Wiescheid</a> for the sports ground.</p>
+      <p><strong>Weihnachtshaus</strong> · A supplied aerial photograph guided the roof lights, star, snowflakes, fence and garden layout. <a target="_blank" rel="noopener noreferrer" href="https://www1.wdr.de/nrw/bergisches-land/kreis-mettmann/weihnachtshaus-leuchtet-langenfeld-100.html">WDR photographs</a> inspired the figures and courtyard. Further reading in <a target="_blank" rel="noopener noreferrer" href="https://rp-online.de/nrw/staedte/langenfeld/langenfeld-weihnachtshaus-in-wiescheid-leuchtet-wieder_aid-80146257">Rheinische Post</a>.</p>
+    </div>
+  </dialog>
+  <div id="toast" role="alert" hidden></div>
+</main><script type="module" src="/src/main.ts"></script>
+</body></html>

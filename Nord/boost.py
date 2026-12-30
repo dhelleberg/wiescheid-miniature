@@ -1,0 +1,7 @@
+sky=sc.world.node_tree.nodes.get('Background')
+night(sky.inputs['Strength'],'default_value','.49*(1-d)**2+.057')
+night(sc.objects['Blaue Stunde'].data,'energy','.52*d')
+night(bpy.data.lights['Laterne • 2700 K'],'energy','1580*d*d*v','Streets')
+sc.camera=close;sc.frame_set(1)
+bpy.context.view_layer.update()
+for car in cars[:3]:print(car.name,car.matrix_world.translation[:],(car.matrix_world.to_quaternion()@V((1,0,0)))[:])

@@ -1,0 +1,5 @@
+#!/bin/zsh
+set -eu
+project="${0:A:h:h:h:h}"
+cd "$project"
+exec /usr/bin/open -n -a /Applications/Blender.app --args --disable-autoexec "$project/Wiescheid-Film.blend" -P "$project/Film/panel.py"

@@ -1,0 +1,59 @@
+# Set the underwater ground just below the mapped south-side waterline.
+terrain=sc.objects['Geobasis NRW • DGM1 & DOP'].data
+assert len(terrain.vertices)==1801*2421
+for X in range(-443,-343):
+ for Y in range(738,821):
+  U=(X+395)*c+(Y-784)*s;W=-(X+395)*s+(Y-784)*c
+  if -28<U<27 and -28<W<-17.58:
+   p=terrain.vertices[(1600-Y)*1801+1080+X]
+   if abs(p.co.x-X)<.01 and abs(p.co.y-Y)<.01:p.co.z=min(-4.05,p.co.z)
+terrain.update()
+reeds=sc.objects['Haus Graven / Schilf'].data
+for i in range(0,len(reeds.vertices),8):
+ p=reeds.vertices[i].co;X=p.x+395;Y=p.y-784
+ if -27<X*c+Y*s<26 and -21< -X*s+Y*c<21.7:
+  for j in range(i,min(i+8,len(reeds.vertices))):reeds.vertices[j].co.z-=3.7
+reeds.update()
+# More varied water reflections and a stone edge beneath the northern terrace.
+m=M['moat'];bs=m.node_tree.nodes.get('Principled BSDF')
+bs.inputs['Roughness'].default_value=.117
+bs.inputs['Metallic'].default_value=.47
+for node in m.node_tree.nodes:
+ if node.type=='BUMP':node.inputs['Distance'].default_value=.084
+detail=Kit()
+slab(detail,'Granit',-15.78,14.61,20.36,20.55,-3.39,-2.14)
+for i in range(47):
+ detail.box('Haustein',-15.44+i*.645,20.46,-2.075,.637,.39,.164)
+# Tapered carved shield panels and the date stone over the arch
+for q in (1,-1):
+ surface(-15.73 if q==1 else -24.06,0,0,q)
+ for j in [-1,1]:
+  for dx,h in [(-.058,.026),(.058,.026),(0,-.076)]:
+   detail.ell('brass',pt(q*cy+j*.265+dx,.336,2.809+h),(.024,.024,.024))
+ for side in (-1,1):
+  beam(detail,'wire',q*cy+side*2.35,.14,1.28,q*cy+side*2.35,.55,1.28,.034)
+  box(detail,'wire',q*cy+side*2.35,.55,1.04,.293,.255,.446)
+  box(detail,'hearth',q*cy+side*2.35,.55,1.03,.256,.269,.35)
+  detail.bar('wire',pt(q*cy+side*2.35,.55,1.23),pt(q*cy+side*2.35,.55,1.42),.246,4,.038)
+ # Small date plaque
+ box(detail,'Haustein',q*cy,.212,2.349,.82,.22,.262)
+ font=bpy.data.curves.new('Jahreszahl','FONT');font.body='1 6 5 6';font.align_x='CENTER';font.align_y='CENTER';font.font=bpy.data.fonts['Georgia Regular'];font.size=.2;font.extrude=.007;font.materials.append(M['Nische'])
+ ob=obj('Burg • Jahreszahl',font,'Haus Graven')
+ ob.location=world(*pt(q*cy,.334,2.349));ob.rotation_euler=(pi/2,0,angle+q*pi/2)
+# Path from the lawn to the cafe, drain run and a few pots.
+for t in range(35):
+ for q in (-1,1):detail.box('Granit',-1.22+q*1.17,-8.51+.21*t,-2.044,.13,.198,.064)
+for i in range(83):
+ detail.box('Haustein',-14.65+i*.348,-7.72,-2.028,.336,.152,.084)
+for x,y in [(-14.11,14.74),(-14.08,8.52),(-14.05,4.35),(13.36,5.1),(12.97,-4.42),(3.8,-7.62)]:
+ detail.bar('rust',(x,y,-2.064),(x,y,-1.548),.264,12,.358)
+ detail.bar('Klinker',(x,y,-1.579),(x,y,-1.518),.391,12)
+ for j in range(15):
+  X=x+R(-.26,.26);Y=y+R(-.26,.26);z=R(-1.51,-1.19)
+  detail.ell('Traube',(X,Y,z),(.125,.117,.146))
+  if j%2:detail.ell(pick(['Rose','cream']),(X,Y,z+.104),(.083,.074,.086))
+# Border planting
+for i in range(25):
+ t=R(-.8,1.6);X=26.23+2.24*cos(t);Y=21.55+4.41*sin(t)
+ detail.ell(pick(['Laub 01','Laub 12','Linde']),(X,Y,R(-1.91,-.76)),(1.38,1.49,1.53))
+item(detail,'Hofdetails')

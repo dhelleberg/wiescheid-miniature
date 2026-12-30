@@ -1,0 +1,4 @@
+file '../Preview/Grade/Shot-0001.png'
+file '../Preview/Grade/Shot-0351.png'
+file '../Preview/Grade/Shot-0756.png'
+file '../Preview/Grade/Shot-1041.png'

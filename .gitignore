@@ -1,0 +1,62 @@
+# Blender backups and simulation caches
+*.blend[0-9]*
+*.blend@
+blendcache_*/
+
+# Film renders, grading jobs, reference media and final exports
+/Film/Cinema/
+/Film/Master/
+/Film/Preview/
+/Film/Media/
+/Film/Movies/
+*.exr
+*.hdr
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+
+# Rendered stills and image sequences
+/Nord/sequence/
+/Nordbilder/
+/*.png
+/Advent/*.png
+/Burg/*.png
+/Film/*-preview.jpg
+/Film/checks/*.png
+/Film/checks/*.jpg
+/Panoramaflug/*.png
+/Panoramaflug/*.jpg
+/Panoramaflug/checks/*.png
+/Platzrunde/*.png
+/workshop/review/*.png
+/web/*.png
+/web/Wiescheid-*.jpg
+
+# Local survey downloads, imagery, map extracts and derived geometry
+/data/
+/workshop/data/
+/Nord/data/
+/Suedost/data/
+*.tif
+*.tiff
+*.gml
+*.npy
+*.npz
+*.bin
+*.glb
+
+# Local Python environments and compiled dependencies
+.venv/
+__pycache__/
+*.py[cod]
+/Film/runtime/
+/Film/checks/exrmodules/
+
+# Logs and macOS metadata
+*.log
+.DS_Store
+
+# Web dependencies, build and sync cache are covered by web/.gitignore
