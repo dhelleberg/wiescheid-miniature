@@ -59,7 +59,9 @@ Under **Settings → Secrets and variables → Actions**, create these four **re
 | `SFTP_PASSWORD` | Password for that login |
 | `SFTP_PATH` | Target directory as seen by SFTP, such as `public_html/wiescheid` relative to the login directory or `/www/wiescheid` from the SFTP root |
 
-Under **Variables**, add the **repository variable** `SFTP_HOST_KEY`. Use the server’s verified public SSH host key from your hosting provider in OpenSSH format, such as `ssh-ed25519 AAAA…`. Include the algorithm and full base64 key, without the hostname. A fingerprint alone will not work. The uploader checks this key before sending the password.
+**Optional server verification.** The four secrets above are sufficient. If `SFTP_HOST_KEY` is missing or empty, the workflow warns and continues without verifying the server’s identity. An impostor could receive the SFTP password and files.
+
+To enable verification, set the **repository variable** `SFTP_HOST_KEY` under **Variables** to the public SSH host key verified with your provider. Use the OpenSSH algorithm and full base64 key, such as `ssh-ed25519 AAAA…`, without the hostname. A malformed or mismatched key stops deployment before the password is sent.
 
 The build checks out the Blender master via Git LFS, runs the tests, exports the scene with Blender 5.3.1 and builds the static site. A separate job uploads the **contents** of `web/dist/` directly to the target directory. It creates missing folders, reuses complete hashed scene files and writes the manifest and `index.html` last. Use a dedicated directory because matching files are overwritten. Old assets and unrelated files stay on the server.
 
