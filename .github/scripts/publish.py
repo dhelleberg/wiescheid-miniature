@@ -55,12 +55,16 @@ def main():
     destination = PurePosixPath(setting("SFTP_PATH"))
     if ".." in destination.parts:
         raise SystemExit("SFTP_PATH must not contain parent directory references")
-    entry = paramiko.hostkeys.HostKeyEntry.from_line("server " + setting("SFTP_HOST_KEY").strip())
-    if not entry or not entry.key:
-        raise SystemExit("SFTP_HOST_KEY must contain a public host key in OpenSSH format")
+    host_key = os.environ.get("SFTP_HOST_KEY")
     with paramiko.SSHClient() as client:
-        # Paramiko rejects unknown hosts by default. Trust only the configured key.
-        client.get_host_keys().add(host, entry.key.get_name(), entry.key)
+        if host_key:
+            entry = paramiko.hostkeys.HostKeyEntry.from_line("server " + host_key.strip())
+            if not entry or not entry.key:
+                raise SystemExit("SFTP_HOST_KEY must contain a public host key in OpenSSH format")
+            client.get_host_keys().add(host, entry.key.get_name(), entry.key)
+        else:
+            print("::warning::SFTP_HOST_KEY is unset. The SFTP server identity will not be verified.", flush=True)
+            client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
         client.connect(host, username=setting("SFTP_USERNAME"), password=setting("SFTP_PASSWORD"),
                        allow_agent=False, look_for_keys=False, timeout=30, auth_timeout=30)
         with client.open_sftp() as sftp:
